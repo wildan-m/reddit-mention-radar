@@ -1,0 +1,56 @@
+# Subreddits to cover. Bare names, with or without the "r/" prefix.
+subreddits:
+  - bicycling
+  - cycling
+  - bikecommuting
+  - gravelcycling
+  - bikepacking
+  - Velo
+  - bikewrench
+  - xbiking
+
+# Product phrases to look for in post titles and bodies. Matching is
+# case-insensitive, accepts "frame bag", "frame-bag" and "framebag", and
+# accepts a plural "s" or "es" on the last word.
+phrases:
+  - pannier
+  - frame bag
+  - handlebar bag
+  - saddle bag
+  - top tube bag
+  - rack bag
+  - bikepacking bag
+
+limits:
+  # Global cap on the number of matched posts kept after collection.
+  max_posts: 1000
+  # Per phrase, per subreddit. Reddit search returns at most about 250 results
+  # for a single query, so larger values do not yield more.
+  search_limit: 250
+  # Per listing, per subreddit. Reddit listings stop at about 1000 items.
+  listing_limit: 1000
+
+# Listings scanned in full and filtered locally, in addition to phrase
+# search. Search alone misses posts whose wording Reddit does not index
+# well; scanning "new" and "top" closes most of that gap. Allowed values:
+# new, hot, top, rising.
+listings:
+  - new
+  - top
+
+# Time window applied to search and to the "top" listing:
+# hour, day, week, month, year, all.
+time_filter: all
+
+# Optional ISO date. Posts created before it are dropped regardless of how
+# they were found. Leave empty to keep everything.
+since: 2023-01-01
+
+# When more posts match than max_posts allows, keep the newest ones or the
+# highest scoring ones: newest or top.
+keep: newest
+
+include_nsfw: false
+
+# Where posts.csv, posts.jsonl and the report are written.
+output_dir: output

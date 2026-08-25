@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reddit-mention-radar"
+version = "1.0.0"
+description = "Collects subreddit posts that mention tracked product phrases through the Reddit API and reports the trends behind them"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "praw>=7.7,<8",
+    "pandas>=2.0,<3",
+    "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+radar = "radar.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["radar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
